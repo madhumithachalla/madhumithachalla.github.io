@@ -626,6 +626,11 @@
   .jc-role{display:block; font-weight:600; font-size:20px; color:var(--paper); margin-bottom:3px;}
   .jc-org{display:block; font-family:'Inter'; font-size:18px; color:var(--slate);}
   .jc-since{display:block; font-family:'IBM Plex Mono'; font-size:10px; color:var(--coral); margin-top:5px; text-transform:uppercase; letter-spacing:0.04em;}
+  .jc-quote{display:flex; flex-direction:column;}
+  .jc-stars{display:block; color:var(--amber); font-size:13px; letter-spacing:2px; margin-bottom:6px;}
+  .jc-quote-text{font-family:'Inter'; font-style:italic; font-size:15px; line-height:1.45; color:var(--paper); margin:0 0 8px;}
+  .jc-quote-who{display:block; font-size:12px; color:var(--slate);}
+  .jc-quote-tag{display:block; font-size:10px; color:var(--coral); margin-top:8px; text-transform:uppercase; letter-spacing:0.04em;}
   .juggle-note{margin-top:16px; font-size:11.5px; color:var(--slate);}
   .juggle-intro{margin:-10px 0 22px; font-size:15px; color:var(--ink-soft); max-width:520px;}
   .juggle-note a{text-decoration:underline;}
@@ -1122,6 +1127,40 @@
   /* Hero scene: "A Day In My World" — a small looping illustrated routine, not a literal schedule. */
   .hero-scene{margin:0 0 18px; max-width:320px;}
   .scene-svg{display:block; width:100%; height:auto; overflow:visible; border-radius:12px;}
+  /* A thin cinematic frame around the illustration: letterbox bars, a soft vignette,
+     and a slow Ken-Burns drift, so the loop reads like a title sequence rather than
+     a static diagram — standing in for a real video until one replaces it. */
+  .scene-frame{
+    position:relative; overflow:hidden; border-radius:12px; background:#0A0812;
+    box-shadow:inset 0 0 46px 8px rgba(0,0,0,0.4);
+  }
+  .scene-frame::before, .scene-frame::after{
+    content:''; position:absolute; left:0; right:0; height:6%; min-height:7px;
+    background:#07050c; z-index:3; pointer-events:none;
+  }
+  .scene-frame::before{top:0;}
+  .scene-frame::after{bottom:0;}
+  .scene-frame .scene-svg{
+    position:relative; z-index:1; transform-origin:50% 55%;
+    animation:sceneKenBurns 24s ease-in-out infinite alternate;
+  }
+  @keyframes sceneKenBurns{0%{transform:scale(1) translate(0,0);} 100%{transform:scale(1.05) translate(-0.6%,-0.8%);}}
+  .scene-titlecard{
+    position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:8px; background:#07050c; opacity:1; pointer-events:none;
+    transition:opacity 900ms ease; text-align:center;
+  }
+  .scene-titlecard.stc-hide{opacity:0;}
+  .scene-titlecard.stc-gone{display:none;}
+  .stc-eyebrow{color:var(--amber); font-size:10.5px; letter-spacing:0.14em; opacity:0; animation:stcFadeUp 700ms ease 150ms forwards;}
+  .stc-name{color:#F7F4FF; font-family:'Inter'; font-weight:700; font-size:21px; letter-spacing:0.01em; opacity:0; animation:stcFadeUp 700ms ease 420ms forwards;}
+  .stc-loc{color:#9C93B8; font-size:10.5px; letter-spacing:0.06em; opacity:0; animation:stcFadeUp 700ms ease 700ms forwards;}
+  @keyframes stcFadeUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  @media(prefers-reduced-motion: reduce){
+    .scene-frame .scene-svg{animation:none;}
+    .stc-eyebrow, .stc-name, .stc-loc{animation:none; opacity:1;}
+    .scene-titlecard{transition:none;}
+  }
   .scene-svg text.prop-label{font-family:'IBM Plex Mono',monospace; font-size:10.5px; fill:var(--ink);}
   .scene-caption{font-size:11px; color:var(--slate); margin-top:6px;}
   .scene-prop{opacity:0; transition:opacity 900ms ease;}

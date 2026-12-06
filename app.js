@@ -273,8 +273,34 @@ function currentMelbourneYm(){
         const live = items.filter(item => isExperienceEntryLive(item, currentYm));
         grid.replaceChildren(...live.map((item, i) => {
           const card = document.createElement('div');
-          card.className = 'juggle-card in';
-          for (const [cls, text] of [['jc-num', String(i + 1)], ['jc-role', item.role], ['jc-org', item.org], ['jc-since', item.when]]) {
+          // An entry can carry a real testimonial instead of the usual role/org/when
+          // layout — a "what a critic said" card, dropped in among the plain ones.
+          card.className = 'juggle-card in' + (item.quote ? ' jc-quote' : '');
+          const num = document.createElement('span');
+          num.className = 'jc-num';
+          num.textContent = String(i + 1);
+          card.appendChild(num);
+          if (item.quote) {
+            const stars = document.createElement('span');
+            stars.className = 'jc-stars';
+            stars.setAttribute('aria-hidden', 'true');
+            stars.textContent = '★★★★★';
+            card.appendChild(stars);
+            const quote = document.createElement('p');
+            quote.className = 'jc-quote-text';
+            quote.textContent = `"${item.quote}"`;
+            card.appendChild(quote);
+            const who = document.createElement('span');
+            who.className = 'jc-quote-who';
+            who.textContent = `— ${item.quoteWho}, ${item.quoteRole}`;
+            card.appendChild(who);
+            const tag = document.createElement('span');
+            tag.className = 'jc-quote-tag mono';
+            tag.textContent = `On: ${item.role} · ${item.org}`;
+            card.appendChild(tag);
+            return card;
+          }
+          for (const [cls, text] of [['jc-role', item.role], ['jc-org', item.org], ['jc-since', item.when]]) {
             const span = document.createElement('span');
             span.className = cls;
             span.textContent = text;
@@ -288,6 +314,24 @@ function currentMelbourneYm(){
         if (statusSub) statusSub.textContent = `${live.length} roles running at once — see the cards →`;
       })
       .catch(() => {});
+  })();
+
+  // Hero scene title card: a brief, movie-title-style reveal ("A DAY IN MY WORLD /
+  // Madhumitha Challa / Melbourne, Australia") over the illustration, timed to appear
+  // right after the main logo splash clears so the two intros never overlap.
+  (function(){
+    const titlecard = document.getElementById('sceneTitlecard');
+    if (!titlecard) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function dismiss(){
+      titlecard.classList.add('stc-hide');
+      setTimeout(() => titlecard.classList.add('stc-gone'), reduced ? 0 : 900);
+    }
+    if (reduced) { dismiss(); return; }
+    function run(){ setTimeout(dismiss, 2600); }
+    document.addEventListener('intro:done', run, { once: true });
+    // Fallback in case the logo splash never dispatches (e.g. it bailed out early).
+    setTimeout(run, 4500);
   })();
 
   // "A Day In My World" — the hero illustration's state machine. Scenes and their
