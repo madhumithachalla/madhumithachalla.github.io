@@ -626,11 +626,6 @@
   .jc-role{display:block; font-weight:600; font-size:20px; color:var(--paper); margin-bottom:3px;}
   .jc-org{display:block; font-family:'Inter'; font-size:18px; color:var(--slate);}
   .jc-since{display:block; font-family:'IBM Plex Mono'; font-size:10px; color:var(--coral); margin-top:5px; text-transform:uppercase; letter-spacing:0.04em;}
-  .jc-quote{display:flex; flex-direction:column;}
-  .jc-stars{display:block; color:var(--amber); font-size:13px; letter-spacing:2px; margin-bottom:6px;}
-  .jc-quote-text{font-family:'Inter'; font-style:italic; font-size:15px; line-height:1.45; color:var(--paper); margin:0 0 8px;}
-  .jc-quote-who{display:block; font-size:12px; color:var(--slate);}
-  .jc-quote-tag{display:block; font-size:10px; color:var(--coral); margin-top:8px; text-transform:uppercase; letter-spacing:0.04em;}
   .juggle-note{margin-top:16px; font-size:11.5px; color:var(--slate);}
   .juggle-intro{margin:-10px 0 22px; font-size:15px; color:var(--ink-soft); max-width:520px;}
   .juggle-note a{text-decoration:underline;}
