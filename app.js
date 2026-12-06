@@ -1937,6 +1937,12 @@ function currentMelbourneYm(){
     const datesEl = document.getElementById('placeDates');
     const dot = document.getElementById('placeDot');
     const link = document.getElementById('placeLink');
+    const pillsEl = document.getElementById('placePills');
+    const stackEl = document.getElementById('placeStack');
+    const tagsEl = document.getElementById('placeTags');
+    const moreEl = document.getElementById('placeMore');
+    const expandBtn = document.getElementById('placeExpand');
+    const actionsEl = document.getElementById('placeActions');
     const countEl = document.getElementById('placeCount');
     const prev = document.getElementById('placePrev');
     const next = document.getElementById('placeNext');
@@ -2009,20 +2015,67 @@ function currentMelbourneYm(){
       reached?.classList.remove('show');
     }
 
+    // Pulls the real tech-stack chips, pills (team size, deployment target), action links
+    // and "Read more" build details straight off the matching project card below — so the
+    // map's place panel can never drift out of sync with the project's own, hand-written facts.
+    function fillPlaceDetails(projectEl){
+      pillsEl.replaceChildren();
+      tagsEl.replaceChildren();
+      moreEl.replaceChildren();
+      actionsEl.replaceChildren();
+      moreEl.hidden = true;
+      expandBtn.hidden = true;
+      expandBtn.setAttribute('aria-expanded', 'false');
+      expandBtn.textContent = 'Show build details ↓';
+      if (!projectEl) { pillsEl.hidden = true; stackEl.hidden = true; return; }
+
+      const pills = projectEl.querySelectorAll('.project-top .pill');
+      pills.forEach(p => pillsEl.appendChild(p.cloneNode(true)));
+      pillsEl.hidden = !pills.length;
+
+      const tags = projectEl.querySelectorAll('.tags .tag');
+      tags.forEach(t => tagsEl.appendChild(t.cloneNode(true)));
+      stackEl.hidden = !tags.length;
+
+      const more = projectEl.querySelector('.project-more');
+      if (more && more.children.length) {
+        moreEl.innerHTML = more.innerHTML;
+        expandBtn.hidden = false;
+      }
+
+      projectEl.querySelectorAll('.project-side .project-link').forEach(a => {
+        const clone = document.createElement('a');
+        clone.href = a.href;
+        clone.target = '_blank';
+        clone.rel = 'noopener';
+        clone.textContent = a.textContent;
+        actionsEl.appendChild(clone);
+      });
+    }
+
+    expandBtn.addEventListener('click', () => {
+      const open = moreEl.hidden;
+      moreEl.hidden = !open;
+      expandBtn.setAttribute('aria-expanded', String(open));
+      expandBtn.textContent = open ? 'Hide build details ↑' : 'Show build details ↓';
+    });
+
     function select(pin){
       if (selected) selected.classList.remove('is-selected');
       selected = pin || null;
       // The project card stays highlighted for as long as the place is selected.
       document.querySelectorAll('.project-focus').forEach(el => el.classList.remove('project-focus'));
-      if (selected){
-        document.getElementById(selected.dataset.href.slice(1))?.classList.add('project-focus');
-      }
+      const projectEl = selected ? document.getElementById(selected.dataset.href.slice(1)) : null;
+      if (projectEl) projectEl.classList.add('project-focus');
       if (!selected) {
         nameEl.textContent = 'Choose a pin on the map';
         datesEl.textContent = 'Click a pin, or use Previous and Next.';
+        document.getElementById('placeAbout').textContent = '';
         dot.className = 'gmap-selected-dot';
         link.hidden = true;
+        card.classList.remove('has-place');
         countEl.textContent = 'Select a place';
+        fillPlaceDetails(null);
         clearArrival();
         return;
       }
@@ -2036,6 +2089,8 @@ function currentMelbourneYm(){
       link.href = selected.dataset.href;
       document.getElementById('placeAbout').textContent = selected.dataset.about || '';
       link.hidden = false;
+      card.classList.add('has-place');
+      fillPlaceDetails(projectEl);
       const list = visible();
       countEl.textContent = (list.indexOf(selected) + 1) + ' of ' + list.length;
       // Scroll the map so the selected pin sits near the middle of the view.

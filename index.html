@@ -75,7 +75,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
 
@@ -1618,9 +1618,23 @@
       </div>
     </div>
     <div class="gmap-selected" id="placeCard" aria-live="polite">
-      <span class="gmap-selected-dot" id="placeDot"></span>
-      <div><b id="placeName">Choose a pin on the map</b><div class="mono" id="placeDates">Click a pin, or use Previous and Next.</div><p id="placeAbout" class="place-about"></p></div>
-      <a class="gmap-btn" id="placeLink" href="#projects" hidden>Open the project</a>
+      <div class="place-head">
+        <span class="gmap-selected-dot" id="placeDot"></span>
+        <div class="place-head-text">
+          <b id="placeName">Choose a pin on the map</b>
+          <div class="mono" id="placeDates">Click a pin, or use Previous and Next.</div>
+        </div>
+      </div>
+      <p id="placeAbout" class="place-about"></p>
+      <div class="place-pills" id="placePills" hidden></div>
+      <div class="place-stack" id="placeStack" hidden>
+        <span class="place-stack-label mono">Tech stack</span>
+        <div class="tags" id="placeTags"></div>
+      </div>
+      <div class="place-more" id="placeMore" hidden></div>
+      <button type="button" class="place-expand" id="placeExpand" aria-expanded="false" hidden>Show build details ↓</button>
+      <div class="place-actions" id="placeActions"></div>
+      <a class="gmap-btn" id="placeLink" href="#projects" hidden>Jump to full project card ↓</a>
     </div>
     <p class="map-note">Each pin is a project, dropped at the months it was built. Pins are grouped by area, the dashed line runs in build order, and the scale at the bottom is time. Click a pin, or use Previous/Next, to select one.</p>
 
@@ -2636,7 +2650,7 @@
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 <script src="portfolio-sync.js?v=1"></script>
 
 </body>
