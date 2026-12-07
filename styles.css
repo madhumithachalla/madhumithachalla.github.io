@@ -578,14 +578,7 @@
   .eyebrow.c-blue{color:var(--blue);}
   h2{
     font-size:clamp(38px,5.5vw,58px); font-weight:700; letter-spacing:-0.015em;
-    background:linear-gradient(90deg, var(--coral), var(--amber), var(--teal), var(--violet), var(--coral));
-    background-size:300% 100%;
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:headingFlow 9s linear infinite;
-  }
-  @keyframes headingFlow{
-    0%{background-position:0% 50%;}
-    100%{background-position:300% 50%;}
+    color:var(--paper);
   }
   .section-head p{color:var(--slate); margin-top:12px; font-size:16.5px;}
 
