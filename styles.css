@@ -1132,6 +1132,7 @@
     position:relative; z-index:1; transform-origin:50% 55%;
     animation:sceneKenBurns 24s ease-in-out infinite alternate;
   }
+  .hero-intro-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:5; background:#07050c;}
   @keyframes sceneKenBurns{0%{transform:scale(1) translate(0,0);} 100%{transform:scale(1.05) translate(-0.6%,-0.8%);}}
   .scene-titlecard{
     position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center;

@@ -75,7 +75,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 
@@ -718,6 +718,9 @@
     <div class="hero-text">
       <figure class="hero-scene" id="dayScene" aria-label="A Day In My World: an illustrated, animated routine of Madhumitha learning, building, keeping systems running, mentoring and writing poetry.">
         <div class="scene-frame" id="sceneFrame">
+        <video class="hero-intro-video" id="heroIntroVideo" autoplay muted loop playsinline aria-hidden="true" poster="portrait-digital.jpg">
+          <source src="hero-intro.mp4?v=1" type="video/mp4">
+        </video>
         <div class="scene-titlecard" id="sceneTitlecard" aria-hidden="true">
           <span class="stc-eyebrow mono">A DAY IN MY WORLD</span>
           <span class="stc-name">Madhumitha Challa</span>
@@ -824,15 +827,15 @@
           </g>
         </svg>
         </div>
-        <div class="day-caption-wrap">
+        <div class="day-caption-wrap" hidden style="display:none">
           <span class="day-caption" id="dayCaptionText">Learning — Master of IT at Monash, graduating Dec 2026</span>
         </div>
-        <div class="day-controls" role="group" aria-label="Day In My World animation controls">
+        <div class="day-controls" role="group" aria-label="Day In My World animation controls" hidden style="display:none">
           <button type="button" class="day-ctrl-btn" id="dayPlayPause" aria-pressed="false">Pause</button>
           <div class="day-scene-dots" id="daySceneDots"></div>
         </div>
-        <figcaption class="mono scene-caption">A Day In My World — an illustrated routine, not a literal schedule.</figcaption>
-        <p id="dayCharacterDesc" class="sr-only">An illustrated version of Madhumitha — dark wavy hair, warm skin tone, amber top and violet skirt — cycling through short scenes: studying, building her current project, resolving a system alert, mentoring, and writing poetry as "Female Photon".</p>
+        <figcaption class="mono scene-caption">A quick intro — a real photo, then an illustrated routine, not a literal schedule.</figcaption>
+        <p id="dayCharacterDesc" class="sr-only">A short silent intro video: her own photo in a glowing ring over a starfield, then an illustrated version of Madhumitha — dark wavy hair, warm skin tone, amber top and violet skirt — studying and building, closing on her personal motto, "Innovation with integrity."</p>
       </figure>
       <div class="status-row"><span class="dot pulse"></span> Open to IT roles across the board, grad &amp; entry-level</div>
       <div class="hero-name-row">
