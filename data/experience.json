@@ -1,27 +1,11 @@
 [
   {
-    "id": "monash-mit",
-    "role": "Master of Information Technology",
-    "org": "Monash University",
-    "when": "graduating Dec 2026",
-    "end": "2026-12",
-    "source": "Resume: Education"
-  },
-  {
     "id": "baazar",
     "role": "Technology & Digital Innovation Intern",
     "org": "Baazar (Fund'ex venture)",
-    "when": "Sep – Oct 2026",
-    "end": "2026-10",
+    "when": "Sep – Nov 2026",
+    "end": "2026-11",
     "source": "Resume: Recent experience"
-  },
-  {
-    "id": "peer-mentor",
-    "role": "IT Postgraduate Peer Mentor, 40+ mentees",
-    "org": "Monash University",
-    "when": "Jan – Dec 2026",
-    "end": "2026-12",
-    "source": "Resume: Volunteer and mentoring"
   },
   {
     "id": "m365",
@@ -36,5 +20,13 @@
     "org": "Monash Student Communities",
     "when": "since Jul 2025",
     "source": "Resume: Volunteer and mentoring"
+  },
+  {
+    "id": "aisa-policy",
+    "role": "Policy Officer (volunteer)",
+    "org": "Association of Indian Students Australia",
+    "when": "since Dec 2026",
+    "end": null,
+    "source": "Resume and AISA correspondence"
   }
 ]
